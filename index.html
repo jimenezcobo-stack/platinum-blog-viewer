@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLATINUM Journal · Visor de Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#2b5c35; --green-d:#1f4527; --red:#a32135; --gray:#575756;
+    --cream:#f5efe6; --line:#e3ddd1; --ok:#2b5c35; --bg:#faf7f1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#20231f;font-family:Inter,system-ui,Arial,sans-serif;font-size:15px;line-height:1.55}
+  .th{font-family:'Noto Sans Thai',Inter,sans-serif}
+  header{background:var(--green);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+  header .stars{letter-spacing:3px;font-size:11px;opacity:.85;line-height:1}
+  header h1{font-family:'Playfair Display',serif;font-size:22px;margin:0;font-weight:800;letter-spacing:1px}
+  header .sub{font-size:12px;opacity:.85;margin-top:2px}
+  header .spacer{flex:1}
+  .btn{border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit}
+  .btn-light{background:#fff;color:var(--green)}
+  .btn-ghost{background:rgba(255,255,255,.15);color:#fff}
+  .btn-mini{background:var(--green);color:#fff;padding:6px 12px;font-size:12px;border-radius:8px}
+  .btn-mini.alt{background:#fff;color:var(--green);border:1px solid var(--green)}
+  a.link{color:#fff;text-decoration:underline;font-size:13px}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px}
+  .status{padding:14px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:18px;font-size:14px}
+  .status.err{border-color:#e7c0c6;background:#fdf3f4;color:#7a1626}
+  .count{font-size:13px;color:var(--gray);margin:6px 0 16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .card-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff4d6;color:#8a6d12;white-space:nowrap}
+  .badge.done{background:#e4efe4;color:var(--green)}
+  .kw{font-family:'Playfair Display',serif;font-size:19px;font-weight:800;color:var(--green-d);margin:0}
+  .date{font-size:12px;color:var(--gray)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .chip{font-size:11px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#5a5346}
+  .meta{padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:#3a3d36;background:#fcfbf7}
+  .meta b{color:var(--gray);font-weight:600}
+  .meta .row{margin:4px 0}
+  .titles{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:680px){.titles{grid-template-columns:1fr}}
+  .titles .t{font-size:13px}
+  .titles .lab{font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+  .titles .val{font-weight:600;font-size:15px}
+  .actions{padding:0 18px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  details{border-top:1px solid var(--line)}
+  summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--green);font-size:14px;user-select:none}
+  summary::marker{color:var(--green)}
+  .preview{padding:8px 24px 26px;max-width:760px;margin:0 auto}
+  .preview h3{font-family:'Playfair Display',serif;color:var(--green-d);font-size:18px;margin:18px 0 6px}
+  .preview p{margin:8px 0}
+  .preview hr{border:0;border-top:2px solid var(--cream);margin:22px 0}
+  .preview .article-th{font-family:'Noto Sans Thai',Inter,sans-serif}
+  .preview a{color:var(--red)}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green-d);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1}
+  .empty{text-align:center;color:var(--gray);padding:50px 20px}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid #cbd5c0;border-top-color:var(--green);border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="stars">★ ★ ★ ★ ★ ★ ★ ★ ★</div>
+    <h1>PLATINUM&nbsp;JOURNAL</h1>
+    <div class="sub">Visor de artículos de blog · cola de revisión (BlogDrafts)</div>
+  </div>
+  <div class="spacer"></div>
+  <a class="link" id="sheetLink" href="https://docs.google.com/spreadsheets/d/18NeHRaVO5ib1wIR18fEqcPL_ztz3R3TE_7UqMO-dwzw/edit" target="_blank">Abrir el Excel ↗</a>
+  <button class="btn btn-light" id="refresh">↻ Actualizar</button>
+</header>
+
+<div class="wrap">
+  <div class="status" id="status"><span class="spin"></span>Cargando artículos desde el Excel…</div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SPREADSHEET_ID = '18NeHRaVO5ib1wIR18fEqcPL_ztz3R3TE_7UqMO-dwzw'; // Blog PLATINUM · ARTICULOS
+const GID = '0';
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:csv&gid=${GID}`;
+
+// Column order in the BlogDrafts tab (0-based)
+const COL = { fecha:0, estado:1, primary_keyword:2, target_queries:3, title_en:4, title_th:5, handle:6, meta_title:7, meta_description:8, body_html:9, trends_rising:10 };
+
+const $ = s => document.querySelector(s);
+const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+// Robust CSV parser (handles quotes, doubled quotes, embedded newlines)
+function parseCSV(text){
+  const rows=[]; let row=[], cur='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; }
+      else cur+=c;
+    } else {
+      if(c==='"') q=true;
+      else if(c===','){ row.push(cur); cur=''; }
+      else if(c==='\n'){ row.push(cur); rows.push(row); row=[]; cur=''; }
+      else if(c==='\r'){ /* skip */ }
+      else cur+=c;
+    }
+  }
+  if(cur!==''||row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); }
+function copy(txt){ navigator.clipboard.writeText(txt).then(()=>toast('Copiado ✓')).catch(()=>toast('No se pudo copiar')); }
+
+function render(rows){
+  // drop header row
+  const data = rows.slice(1).filter(r => (r[COL.primary_keyword]||r[COL.title_en]||'').trim()!=='');
+  const list = $('#list'); list.innerHTML='';
+  $('#count').textContent = data.length ? `${data.length} artículo(s) · más reciente arriba` : '';
+  if(!data.length){ list.innerHTML='<div class="empty">No hay artículos todavía. Cuando el sistema genere uno, aparecerá aquí.</div>'; return; }
+  data.reverse().forEach((r,idx)=>{
+    const get = k => (r[COL[k]]||'').trim();
+    const estado = get('estado'); const isDone=/done|public|hecho/i.test(estado);
+    const queries = get('target_queries').split(/[,;|]/).map(s=>s.trim()).filter(Boolean);
+    const body = get('body_html');
+    const card=document.createElement('div'); card.className='card';
+    card.innerHTML=`
+      <div class="card-head">
+        <div style="flex:1;min-width:200px">
+          <p class="kw">${esc(get('primary_keyword'))||'(sin keyword)'}</p>
+          <div class="date">${esc(get('fecha'))}</div>
+          <div class="chips">${queries.map(q=>`<span class="chip">${esc(q)}</span>`).join('')}</div>
+        </div>
+        <span class="badge ${isDone?'done':''}">${esc(estado)||'PARA REVISAR'}</span>
+      </div>
+      <div class="titles">
+        <div class="t"><div class="lab">Título EN</div><div class="val">${esc(get('title_en'))}</div></div>
+        <div class="t"><div class="lab">Título TH</div><div class="val th">${esc(get('title_th'))}</div></div>
+      </div>
+      <div class="meta">
+        <div class="row"><b>Handle:</b> ${esc(get('handle'))}</div>
+        <div class="row"><b>Meta título:</b> ${esc(get('meta_title'))}</div>
+        <div class="row"><b>Meta descripción:</b> ${esc(get('meta_description'))}</div>
+        ${get('trends_rising')?`<div class="row"><b>Tendencias detectadas:</b> ${esc(get('trends_rising'))}</div>`:''}
+      </div>
+      <div class="actions">
+        <button class="btn-mini" data-act="body">📋 Copiar HTML (para Shopify)</button>
+        <button class="btn-mini alt" data-act="meta">Copiar meta título/desc</button>
+      </div>
+      <details ${idx===0?'open':''}>
+        <summary>Ver artículo completo (vista previa EN + TH)</summary>
+        <div class="preview">${body||'<p style="color:#888">(sin contenido)</p>'}</div>
+      </details>`;
+    card.querySelector('[data-act="body"]').onclick=()=>copy(body);
+    card.querySelector('[data-act="meta"]').onclick=()=>copy(get('meta_title')+'\n'+get('meta_description'));
+    list.appendChild(card);
+  });
+}
+
+async function load(){
+  const st=$('#status');
+  st.className='status'; st.innerHTML='<span class="spin"></span>Cargando artículos desde el Excel…';
+  try{
+    const res = await fetch(CSV_URL + '&t=' + Date.now());
+    const text = await res.text();
+    if(/<html|accounts\.google|iniciar sesión|sign in/i.test(text.slice(0,400))){
+      throw new Error('El Excel no es accesible públicamente. En Google Sheets: Compartir → "Cualquier persona con el enlace: Lector".');
+    }
+    render(parseCSV(text));
+    st.className='status'; st.innerHTML='✅ Actualizado · lee el Excel <b>Blog PLATINUM · ARTICULOS</b>.';
+  }catch(e){
+    st.className='status err'; st.innerHTML='⚠ '+esc(e.message||'No se pudo cargar.')+'<br><small>Si acabas de abrir el archivo en local y no carga, súbelo a una web (Netlify o GitHub Pages) como tu app de marketing.</small>';
+  }
+}
+$('#refresh').onclick=load;
+load();
+</script>
+</body>
+</html>
